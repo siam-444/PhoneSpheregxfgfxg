@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhoneSphere — Find Your Perfect Phone</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">◎</span>
+        <span>Phone<strong>Sphere</strong></span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="compare.html" class="nav-link">Compare</a>
+        <a href="#browse" class="nav-link">Browse</a>
+      </nav>
+      <div class="compare-badge" id="compareBadge" onclick="window.location.href='compare.html'" style="display:none;">
+        <span>Compare</span>
+        <span class="badge-count" id="badgeCount">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Smart. Simple. Sorted.</p>
+      <h1 class="hero-title">Find Your<br/><em>Perfect Phone</em></h1>
+      <p class="hero-sub">Search by name, filter by budget, compare side-by-side — discover the smartphone built for you.</p>
+
+      <div class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="Search phones… e.g. Samsung Galaxy, iPhone 15" autocomplete="off" />
+        <button class="search-btn" onclick="performSearch()">Search</button>
+      </div>
+
+      <div class="quick-budgets">
+        <span class="qb-label">Quick filter:</span>
+        <button class="qb-btn" onclick="setQuickBudget(0,15000)">Under ৳15K</button>
+        <button class="qb-btn" onclick="setQuickBudget(15000,30000)">৳15K–30K</button>
+        <button class="qb-btn" onclick="setQuickBudget(30000,60000)">৳30K–60K</button>
+        <button class="qb-btn" onclick="setQuickBudget(60000,999999)">৳60K+</button>
+      </div>
+    </div>
+    <div class="hero-phones">
+      <div class="phone-float phone-float-1">📱</div>
+      <div class="phone-float phone-float-2">📲</div>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <section class="filter-section" id="browse">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label>Budget Range (BDT)</label>
+          <div class="range-inputs">
+            <input type="number" id="minPrice" placeholder="Min" />
+            <span>—</span>
+            <input type="number" id="maxPrice" placeholder="Max" />
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Brand</label>
+          <select id="brandFilter">
+            <option value="">All Brands</option>
+            <option value="Samsung">Samsung</option>
+            <option value="Apple">Apple</option>
+            <option value="Xiaomi">Xiaomi</option>
+            <option value="OnePlus">OnePlus</option>
+            <option value="Realme">Realme</option>
+            <option value="Vivo">Vivo</option>
+            <option value="OPPO">OPPO</option>
+            <option value="Google">Google</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Sort By</label>
+          <select id="sortBy">
+            <option value="default">Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A–Z</option>
+            <option value="rating-desc">Top Rated</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>RAM</label>
+          <select id="ramFilter">
+            <option value="">All</option>
+            <option value="4">4 GB</option>
+            <option value="6">6 GB</option>
+            <option value="8">8 GB</option>
+            <option value="12">12 GB</option>
+            <option value="16">16+ GB</option>
+          </select>
+        </div>
+        <button class="apply-btn" onclick="applyFilters()">Apply Filters</button>
+        <button class="reset-btn" onclick="resetFilters()">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="results-section">
+    <div class="container">
+      <div class="results-header">
+        <h2 id="resultsTitle">All Phones</h2>
+        <span id="resultsCount" class="results-count"></span>
+      </div>
+      <div class="phone-grid" id="phoneGrid">
+        <!-- Cards injected by JS -->
+      </div>
+      <div id="noResults" class="no-results" style="display:none;">
+        <div class="no-results-icon">🔍</div>
+        <h3>No phones found</h3>
+        <p>Try adjusting your filters or search term.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHONE DETAIL MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="phoneModal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 <strong>PhoneSphere</strong> — Helping you find the perfect phone in Bangladesh.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
